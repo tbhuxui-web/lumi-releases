@@ -1,12 +1,14 @@
 # Записи созвонов
 
-Программа для Windows: записывает созвон (микрофон и весь звук компьютера — Discord, Telegram, Zoom, звонки в браузере), расшифровывает его прямо на компьютере и пишет по каждой встрече файл `.md`: кратко, решения, задачи, вся расшифровка.
+Программа для Windows и Linux: записывает созвон (микрофон и весь звук компьютера — Discord, Telegram, Zoom, звонки в браузере), расшифровывает его прямо на компьютере и пишет по каждой встрече файл `.md`: кратко, решения, задачи, вся расшифровка.
 
 Здесь лежат только установщики. Бета.
 
 ## Скачать
 
 **[Скачать для Windows](https://github.com/tbhuxui-web/lumi-releases/releases/latest/download/call-notes-setup.exe)** — последняя версия, около 120 МБ.
+
+**Для Linux** (x86-64, облегчённая версия): **[.deb для Ubuntu и Debian](https://github.com/tbhuxui-web/lumi-releases/releases/latest/download/call-notes.deb)** или **[AppImage](https://github.com/tbhuxui-web/lumi-releases/releases/latest/download/call-notes.AppImage)** — около 100–130 МБ.
 
 Нужно:
 - Windows 11, 64 бита;
@@ -27,8 +29,25 @@
 (Get-FileHash .\call-notes-setup.exe -Algorithm SHA256).Hash
 ```
 
+### Linux
+
+Версия для Linux облегчённая: расшифровка идёт на процессоре (дольше, чем на видеокарте), снимков экрана нет. Звук берётся через PulseAudio. Проверена на Ubuntu 22.04.
+
+```bash
+sudo apt install ./call-notes.deb
+```
+
+Или AppImage без установки (нужен ffmpeg в системе):
+
+```bash
+chmod +x call-notes.AppImage
+./call-notes.AppImage
+```
+
+Проверить файл: `sha256sum call-notes.deb` и сравнить с `SHA256SUMS.txt`.
+
 ## Приватность
 
 Звук и снимки экрана не покидают компьютер. Наружу уходит только текст расшифровки, и только если итоги пишет Claude. О записи разговора принято предупреждать собеседников.
 
-Удалить программу: «Параметры» → «Приложения» → «Записи созвонов».
+Удалить программу: в Windows — «Параметры» → «Приложения» → «Записи созвонов»; в Linux — `sudo apt remove call-notes` или удалить файл AppImage.
